@@ -1,0 +1,14 @@
+/** Framework-independent web components; import has no registration side effect. */
+export { define } from './define.js';
+export { supportsSpace, deviceHint, type DeviceHint } from './device.js';
+export type { MapElement } from './elements/map.js';
+export type { ExplorerElement } from './elements/explorer.js';
+export type { SpaceElement } from './elements/space.js';
+export {
+	MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS,
+	categoricalColours, numericColours, sizes, colourOf, ViewStateError,
+	type MapData, type MapLabels, type ExplorerData, type ExplorerLabels,
+	type ExplorerEdgeKind, type SpaceData, type SpaceLabels, type RelationsData,
+	type RelationsLabels, type ViewState, type ViewKind, type Camera2DState,
+	type Camera3DState, type RestoreOptions, type CenterOptions,
+} from '@semanticatlas/core';
