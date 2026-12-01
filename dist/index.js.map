@@ -1,0 +1,1 @@
+{"version":3,"file":"index.js","sourceRoot":"","sources":["../src/index.ts"],"names":[],"mappings":"AAAA,oFAAoF;AACpF,OAAO,EAAE,MAAM,EAAE,MAAM,aAAa,CAAC;AACrC,OAAO,EAAE,aAAa,EAAE,UAAU,EAAmB,MAAM,aAAa,CAAC;AAIzE,OAAO,EACN,OAAO,EAAE,YAAY,EAAE,SAAS,EAAE,aAAa,EAC/C,kBAAkB,EAAE,cAAc,EAAE,KAAK,EAAE,QAAQ,EAAE,cAAc,GAKnE,MAAM,qBAAqB,CAAC"}
