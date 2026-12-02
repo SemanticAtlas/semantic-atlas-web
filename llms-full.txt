@@ -15,7 +15,7 @@ Run `npm ci`, then `npm test`, `npm run lint`, `npm run typecheck`, `npm run bui
 
 MIT. Assisted-by: AI
 
-Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.4.0"`.
+Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.5.0"`.
 
 
 <!-- CHANGELOG.md -->
@@ -23,6 +23,12 @@ Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/sema
 # Changelog
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
+
+## [0.5.0] - 2026-12-02
+
+### Added
+
+- Portable timeline line chart and accessible numeric gauges for landscape indicators.
 
 ## [0.4.0] - 2026-12-02
 
@@ -98,6 +104,10 @@ PWO 0.6.0's `update` progress and `embedded` result count attempted changed inpu
 
 `propertyLinkPath` extracts the target text of a wiki or Markdown link, leaving resolution of aliases, fragments and relative paths to the host. `appendPropertyLink` returns a new list preserving compatible values; the host supplies a resolver to detect duplicates. It throws for duplicate or incompatible values and performs no write: the host must validate the key, preview, confirm and atomically update the note.
 
+## Landscape visualizations (since 0.5.0)
+
+`renderTimelineChart(root, timeline, labels)` replaces the container with a line chart for the same filtered `buildTimeline` result used by the table. The legend uses group colours; undated notes remain in the table. `labels` provides title, help, accessible description and point tooltips. The table remains necessary for keyboard access and exact values. `renderGauge(root, { value, min, max, label, unavailable })` replaces the container with an accessible native meter and numeric value, or the unavailable label for a nonfinite or out-of-range value. Use the actual metric scale: cluster centroid similarity and silhouette −1 to 1, isolation 0 to 2, percentiles 0 to 100. These are measurements, not membership probabilities. `VISUALS_CSS` supplies optional styles that the host can adopt in its own document or shadow root. No data leaves the browser.
+
 
 <!-- docs/PWO-PARITY.md -->
 
@@ -109,7 +119,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 
 - Obsidian plugin: package 0.1.0, commit `e0c640e`, core `core-dist-v0.21.0`, engine `engine-dist-v0.8.0`.
 - PWO adapter: release `pwo-dist-v0.6.0`, core 0.20.0, engine 0.8.0 and web 0.1.0. Compared with 0.5.0, 0.6.0 extracts and re-exports the existing four web elements. A host-provided embedder and `centring: 'none'` at PWO commit `e8f406b` are unreleased and not part of 0.6.0.
-- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers.
+- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers; 0.5.0 adds timeline charts and gauges.
 - Pin compatible distribution tags and verify the resolved dependency tree: installing a newer adapter does not necessarily update transitive git dependencies in an existing lockfile. Do not assume core 0.21 features exist in web 0.1.0 or PWO 0.6.0.
 
 ## Feature inventory
@@ -121,7 +131,8 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 | Preserve selected note across views; double-click an open note in a local graph to reach global | Element state and `centerOn`; `sa-open`, `sa-select`, `sa-viewchange` | Host tracks editor/open notes and chooses destination, focus and filtered/missing-note feedback. The Obsidian coordinator is not portable. |
 | Semantic index, hybrid search, related notes, embeddings | PWO facade 0.6.0, local IndexedDB and workers | Host supplies note inputs, folder lifecycle, model files and consent; progress/retry and settings UI are host work. Host-owned embedder is unreleased at `e8f406b`. |
 | Clusters, quality, projections, axes, map | PWO facade analysis, scoreAxes, scoreText, structure and `sa-map`; grouping helpers in web 0.4.0 | Host composes landscape tabs, interest settings and quality details. PWO 0.6.0 does not provide the complete Obsidian landscape view. |
-| Timeline: title/date filters and group, period, intersection details | `buildTimeline` and `renderTimeline` in web 0.2.0 | Host supplies dates, names/groups, optional title/date controls and opens selected notes; date source metadata belongs to the host. UTC; each callback reports exactly the IDs counted. |
+| Timeline: title/date filters, graph and group, period, intersection details | `buildTimeline` and `renderTimeline` in web 0.2.0, `renderTimelineChart` in 0.5.0 | Host supplies dates, names/groups, optional title/date controls and opens selected notes; date source metadata belongs to the host. UTC; each callback reports exactly the IDs counted. |
+| Landscape quality, centrality and relevance gauges | `renderGauge` in web 0.5.0 | Host supplies real values, scales, accessible labels and optional `VISUALS_CSS`; a centroid cosine is not a probability. |
 | Dashed suggested links and writing a user-chosen property | Explorer draws supplied suggested edges; analysis supplies suggestions; web 0.4.0 provides property-value helpers | Host presents reasons, asks for property and approval, parses/updates the note, handles conflicts and persists it. The Obsidian metadata editor cannot be reused directly. |
 | Semantic walk, submaps, discovery, duplicates and bridge | PWO exports core `driftStep`; web 0.3.0 exports random/daily selection, walk selection and shortest bridge; web 0.4.0 adds submap and drift helpers | Compose controls, scheduling, snapshots, ranking, filtering and navigation; Obsidian discovery and submap orchestration are not complete web views. |
 | Question the vault, optional Internet research, LLM providers and reviewed edits | Hybrid search in PWO; portable source prompt, answer validation, edit proposals, diff and conflict comparison in web 0.2.0 | Host supplies question interface, sources, provider, credentials, web search, consent, previews and atomic persistence. No claim of exhaustive vault synthesis; reconcile the extracted primitives with the Obsidian copy. |

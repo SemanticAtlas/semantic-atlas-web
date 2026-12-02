@@ -1,6 +1,6 @@
 {
 	"name": "@semanticatlas/web",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Reusable framework-independent Semantic Atlas web components.",
 	"type": "module",
 	"license": "MIT",
