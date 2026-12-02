@@ -2,6 +2,12 @@
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
 
+## [0.5.0] - 2026-12-02
+
+### Added
+
+- Portable timeline line chart and accessible numeric gauges for landscape indicators.
+
 ## [0.4.0] - 2026-12-02
 
 ### Added

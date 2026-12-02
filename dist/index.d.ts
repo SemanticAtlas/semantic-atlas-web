@@ -14,5 +14,6 @@ export { categoryValues, numericValues, sizeValues, sharedWords, isCategory, CAT
 export { subsetFor, SUBMAP_KINDS, SUBMAP_MIN, SUBMAP_MAX, type SubmapKind, type SubmapSource, type Subset } from './submap.js';
 export { nextDriftStep, type DriftEntry } from './drift.js';
 export { appendPropertyLink, propertyLinkPath } from './property-link.js';
+export { renderGauge, renderTimelineChart, VISUALS_CSS, type GaugeOptions, type TimelineChartLabels } from './visuals.js';
 export { MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS, categoricalColours, numericColours, sizes, colourOf, ViewStateError, type MapData, type MapLabels, type ExplorerData, type ExplorerLabels, type ExplorerEdgeKind, type SpaceData, type SpaceLabels, type RelationsData, type RelationsLabels, type ViewState, type ViewKind, type Camera2DState, type Camera3DState, type RestoreOptions, type CenterOptions, } from '@semanticatlas/core';
 //# sourceMappingURL=index.d.ts.map
