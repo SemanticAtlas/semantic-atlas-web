@@ -6,7 +6,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 
 - Obsidian plugin: package 0.1.0, commit `e0c640e`, core `core-dist-v0.21.0`, engine `engine-dist-v0.8.0`.
 - PWO adapter: release `pwo-dist-v0.6.0`, core 0.20.0, engine 0.8.0 and web 0.1.0. Compared with 0.5.0, 0.6.0 extracts and re-exports the existing four web elements. A host-provided embedder and `centring: 'none'` at PWO commit `e8f406b` are unreleased and not part of 0.6.0.
-- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds the timeline and reviewable-research primitives described here.
+- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics algorithms.
 - Pin compatible distribution tags and verify the resolved dependency tree: installing a newer adapter does not necessarily update transitive git dependencies in an existing lockfile. Do not assume core 0.21 features exist in web 0.1.0 or PWO 0.6.0.
 
 ## Feature inventory
@@ -20,9 +20,9 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 | Clusters, quality, projections, axes, map | PWO facade analysis, scoreAxes, scoreText, structure and `sa-map` | Host composes landscape tabs, colour grouping, interest settings and quality details. PWO 0.6.0 does not provide the complete Obsidian landscape view. |
 | Timeline: title/date filters and group, period, intersection details | `buildTimeline` and `renderTimeline` in web 0.2.0 | Host supplies dates, names/groups, optional title/date controls and opens selected notes; date source metadata belongs to the host. UTC; each callback reports exactly the IDs counted. |
 | Dashed suggested links and writing a user-chosen property | Explorer draws supplied suggested edges; analysis supplies suggestions | Host presents reasons, asks for property and approval, parses/updates the note, handles conflicts and persists it. The Obsidian metadata editor cannot be reused directly. |
-| Semantic walk, submaps, discovery, duplicates and bridge | PWO exports core `driftStep`, analysis/projection and graph data | Compose controls, scheduling, snapshots, ranking, filtering and navigation; Obsidian discovery and submap orchestration are not complete web views. |
+| Semantic walk, submaps, discovery, duplicates and bridge | PWO exports core `driftStep`; web 0.3.0 exports random/daily selection, walk selection and shortest semantic bridge | Compose controls, scheduling, snapshots, ranking, filtering and navigation; Obsidian discovery and submap orchestration are not complete web views. |
 | Question the vault, optional Internet research, LLM providers and reviewed edits | Hybrid search in PWO; portable source prompt, answer validation, edit proposals, diff and conflict comparison in web 0.2.0 | Host supplies question interface, sources, provider, credentials, web search, consent, previews and atomic persistence. No claim of exhaustive vault synthesis; reconcile the extracted primitives with the Obsidian copy. |
-| Vault and indexing statistics | Obsidian-only statistics and local history | Host provides note metadata, indexing batch events, device-local persistence and UI. Previous indexing history cannot be reconstructed. |
+| Vault and indexing statistics | Web 0.3.0 exports `VaultStatistics` and `IndexHistory` | Host provides note metadata, indexing batch events, device-local persistence and UI. Previous indexing history cannot be reconstructed. |
 | Translations, settings, keyboard, accessibility and mobile | Element label properties, accessible tables/fallback and view-state methods | Host supplies translations, keyboard/preferences, settings, responsive layout and end-to-end testing. |
 | Plugin import, isolation and permissions | Not provided by these libraries | Owned by PWO; external plugins must not receive implicit native-folder access. |
 

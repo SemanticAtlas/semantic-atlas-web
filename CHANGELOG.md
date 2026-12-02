@@ -2,6 +2,12 @@
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
 
+## [0.3.0] - 2026-12-02
+
+### Added
+
+- Export portable discovery and bridge algorithms, indexing history and vault statistics.
+
 ## [0.2.0] - 2026-12-02
 
 ### Added

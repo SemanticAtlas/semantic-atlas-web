@@ -6,6 +6,9 @@ export type { ExplorerElement } from './elements/explorer.js';
 export type { SpaceElement } from './elements/space.js';
 export { buildTimeline, renderTimeline, type TimelineNote, type TimelineGroup, type TimelinePeriod, type TimelineInput, type TimelineSelection, type TimelineDetail, type TimelineRow, type TimelineResult, type TimelineLabels } from './timeline.js';
 export { answerPrompt, parseAnswer, editPrompt, parseEdits, editDiff, applyIfUnchanged, type AnswerSource, type EditTarget, type ProposedEdit, type DiffLine } from './research.js';
+export { randomItem, dailyNotes, walkNext, semanticBridge } from './discovery.js';
+export { IndexHistory, type IndexRun, type IndexRunStatus } from './index-history.js';
+export { VaultStatistics, countWords, type StatisticsNote, type Distribution, type VaultStatisticsResult } from './statistics.js';
 export {
 	MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS,
 	categoricalColours, numericColours, sizes, colourOf, ViewStateError,
