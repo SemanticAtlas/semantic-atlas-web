@@ -2,6 +2,12 @@
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
 
+## [0.6.1] - 2026-12-02
+
+### Fixed
+
+- Use core 0.21.1 to fix projection quality for small vaults.
+
 ## [0.6.0] - 2026-12-02
 
 ### Added
