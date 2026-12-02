@@ -4,6 +4,8 @@ export { supportsSpace, deviceHint, type DeviceHint } from './device.js';
 export type { MapElement } from './elements/map.js';
 export type { ExplorerElement } from './elements/explorer.js';
 export type { SpaceElement } from './elements/space.js';
+export { buildTimeline, renderTimeline, type TimelineNote, type TimelineGroup, type TimelinePeriod, type TimelineInput, type TimelineSelection, type TimelineDetail, type TimelineRow, type TimelineResult, type TimelineLabels } from './timeline.js';
+export { answerPrompt, parseAnswer, editPrompt, parseEdits, editDiff, applyIfUnchanged, type AnswerSource, type EditTarget, type ProposedEdit, type DiffLine } from './research.js';
 export {
 	MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS,
 	categoricalColours, numericColours, sizes, colourOf, ViewStateError,
