@@ -9,6 +9,11 @@ export { answerPrompt, parseAnswer, editPrompt, parseEdits, editDiff, applyIfUnc
 export { randomItem, dailyNotes, walkNext, semanticBridge } from './discovery.js';
 export { IndexHistory, type IndexRun, type IndexRunStatus } from './index-history.js';
 export { VaultStatistics, countWords, type StatisticsNote, type Distribution, type VaultStatisticsResult } from './statistics.js';
+export { landscapeGroups, landscapeGrowth, titleMatches, inDateRange, type LandscapeGroups, type LandscapeColour } from './landscape-groups.js';
+export { categoryValues, numericValues, sizeValues, sharedWords, isCategory, CATEGORY_BY, NUMBER_BY, SIZE_BY, type NoteFacts, type VariableContext, type CategoryBy, type NumberBy, type ColourBy, type SizeBy } from './variables.js';
+export { subsetFor, SUBMAP_KINDS, SUBMAP_MIN, SUBMAP_MAX, type SubmapKind, type SubmapSource, type Subset } from './submap.js';
+export { nextDriftStep, type DriftEntry } from './drift.js';
+export { appendPropertyLink, propertyLinkPath } from './property-link.js';
 export {
 	MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS,
 	categoricalColours, numericColours, sizes, colourOf, ViewStateError,

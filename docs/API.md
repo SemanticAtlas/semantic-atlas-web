@@ -34,3 +34,11 @@ These are pure functions extracted from the Obsidian workflow; they neither cont
 PWO 0.6.0's `update` progress and `embedded` result count attempted changed inputs, not verified successful records if an embedder omits results; they cannot be used as precise success/failure counts. An adapter needs accurate batch outcomes before recording those metrics as successes or failures.
 
 `VaultStatistics` accepts `StatisticsNote` values through `add()` and returns a `VaultStatisticsResult` through `result()`. It cleans Markdown using core, counts approximate words and groups supplied metadata; dates are grouped by the local calendar year. `cached: false` omits metadata-derived counts for that note. The host reads notes, parses metadata, calculates incoming links, handles partial failures and controls refreshing and display. `countWords` is exported separately. The Obsidian copies remain to be reconciled with this shared dependency.
+
+## Landscape and explorer helpers (since 0.4.0)
+
+`landscapeGroups(result, mode, vectors, axes, missing)` groups by `cluster`, `nearest` axis or relevance centile band and returns group names and a per-note group map. `landscapeGrowth`, `titleMatches` and `inDateRange` expose the same grouping and UTC filtering used by Obsidian. Supply the returned groups and note IDs to `buildTimeline`, with note titles and dates from the host.
+
+`categoryValues`, `numericValues`, `sizeValues` and `sharedWords` compute colour/size variables from analysis and host-provided `NoteFacts`. `subsetFor` chooses a cluster, folder, tag, shown notes or walk path for a submap; it reports empty selection or the 20-to-2,000-note bounds instead of analysing. `nextDriftStep` chooses a nonvisited neighbour for the standard or adventurous semantic walk. The host handles UI, timing, filtering, analysis and navigation.
+
+`propertyLinkPath` extracts the target text of a wiki or Markdown link, leaving resolution of aliases, fragments and relative paths to the host. `appendPropertyLink` returns a new list preserving compatible values; the host supplies a resolver to detect duplicates. It throws for duplicate or incompatible values and performs no write: the host must validate the key, preview, confirm and atomically update the note.

@@ -15,7 +15,7 @@ Run `npm ci`, then `npm test`, `npm run lint`, `npm run typecheck`, `npm run bui
 
 MIT. Assisted-by: AI
 
-Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.3.0"`.
+Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.4.0"`.
 
 
 <!-- CHANGELOG.md -->
@@ -23,6 +23,12 @@ Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/sema
 # Changelog
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
+
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- Export landscape group/colour metrics, submap and drift selection, and suggested-link property helpers.
 
 ## [0.3.0] - 2026-12-02
 
@@ -84,6 +90,14 @@ PWO 0.6.0's `update` progress and `embedded` result count attempted changed inpu
 
 `VaultStatistics` accepts `StatisticsNote` values through `add()` and returns a `VaultStatisticsResult` through `result()`. It cleans Markdown using core, counts approximate words and groups supplied metadata; dates are grouped by the local calendar year. `cached: false` omits metadata-derived counts for that note. The host reads notes, parses metadata, calculates incoming links, handles partial failures and controls refreshing and display. `countWords` is exported separately. The Obsidian copies remain to be reconciled with this shared dependency.
 
+## Landscape and explorer helpers (since 0.4.0)
+
+`landscapeGroups(result, mode, vectors, axes, missing)` groups by `cluster`, `nearest` axis or relevance centile band and returns group names and a per-note group map. `landscapeGrowth`, `titleMatches` and `inDateRange` expose the same grouping and UTC filtering used by Obsidian. Supply the returned groups and note IDs to `buildTimeline`, with note titles and dates from the host.
+
+`categoryValues`, `numericValues`, `sizeValues` and `sharedWords` compute colour/size variables from analysis and host-provided `NoteFacts`. `subsetFor` chooses a cluster, folder, tag, shown notes or walk path for a submap; it reports empty selection or the 20-to-2,000-note bounds instead of analysing. `nextDriftStep` chooses a nonvisited neighbour for the standard or adventurous semantic walk. The host handles UI, timing, filtering, analysis and navigation.
+
+`propertyLinkPath` extracts the target text of a wiki or Markdown link, leaving resolution of aliases, fragments and relative paths to the host. `appendPropertyLink` returns a new list preserving compatible values; the host supplies a resolver to detect duplicates. It throws for duplicate or incompatible values and performs no write: the host must validate the key, preview, confirm and atomically update the note.
+
 
 <!-- docs/PWO-PARITY.md -->
 
@@ -95,7 +109,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 
 - Obsidian plugin: package 0.1.0, commit `e0c640e`, core `core-dist-v0.21.0`, engine `engine-dist-v0.8.0`.
 - PWO adapter: release `pwo-dist-v0.6.0`, core 0.20.0, engine 0.8.0 and web 0.1.0. Compared with 0.5.0, 0.6.0 extracts and re-exports the existing four web elements. A host-provided embedder and `centring: 'none'` at PWO commit `e8f406b` are unreleased and not part of 0.6.0.
-- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics algorithms.
+- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers.
 - Pin compatible distribution tags and verify the resolved dependency tree: installing a newer adapter does not necessarily update transitive git dependencies in an existing lockfile. Do not assume core 0.21 features exist in web 0.1.0 or PWO 0.6.0.
 
 ## Feature inventory
@@ -106,10 +120,10 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 | Semantic 2D explorer, 3D space, labels, filters, selection | `sa-explorer`, `sa-space` in web 0.1.0; projection and physics facade in PWO 0.6.0 | Host composes controls, data, layers, settings, lifecycle, navigation, submaps and fallbacks. Newer Obsidian 3D environment, lighting, shadows and navigation widget require a compatible core/web upgrade and integration. |
 | Preserve selected note across views; double-click an open note in a local graph to reach global | Element state and `centerOn`; `sa-open`, `sa-select`, `sa-viewchange` | Host tracks editor/open notes and chooses destination, focus and filtered/missing-note feedback. The Obsidian coordinator is not portable. |
 | Semantic index, hybrid search, related notes, embeddings | PWO facade 0.6.0, local IndexedDB and workers | Host supplies note inputs, folder lifecycle, model files and consent; progress/retry and settings UI are host work. Host-owned embedder is unreleased at `e8f406b`. |
-| Clusters, quality, projections, axes, map | PWO facade analysis, scoreAxes, scoreText, structure and `sa-map` | Host composes landscape tabs, colour grouping, interest settings and quality details. PWO 0.6.0 does not provide the complete Obsidian landscape view. |
+| Clusters, quality, projections, axes, map | PWO facade analysis, scoreAxes, scoreText, structure and `sa-map`; grouping helpers in web 0.4.0 | Host composes landscape tabs, interest settings and quality details. PWO 0.6.0 does not provide the complete Obsidian landscape view. |
 | Timeline: title/date filters and group, period, intersection details | `buildTimeline` and `renderTimeline` in web 0.2.0 | Host supplies dates, names/groups, optional title/date controls and opens selected notes; date source metadata belongs to the host. UTC; each callback reports exactly the IDs counted. |
-| Dashed suggested links and writing a user-chosen property | Explorer draws supplied suggested edges; analysis supplies suggestions | Host presents reasons, asks for property and approval, parses/updates the note, handles conflicts and persists it. The Obsidian metadata editor cannot be reused directly. |
-| Semantic walk, submaps, discovery, duplicates and bridge | PWO exports core `driftStep`; web 0.3.0 exports random/daily selection, walk selection and shortest semantic bridge | Compose controls, scheduling, snapshots, ranking, filtering and navigation; Obsidian discovery and submap orchestration are not complete web views. |
+| Dashed suggested links and writing a user-chosen property | Explorer draws supplied suggested edges; analysis supplies suggestions; web 0.4.0 provides property-value helpers | Host presents reasons, asks for property and approval, parses/updates the note, handles conflicts and persists it. The Obsidian metadata editor cannot be reused directly. |
+| Semantic walk, submaps, discovery, duplicates and bridge | PWO exports core `driftStep`; web 0.3.0 exports random/daily selection, walk selection and shortest bridge; web 0.4.0 adds submap and drift helpers | Compose controls, scheduling, snapshots, ranking, filtering and navigation; Obsidian discovery and submap orchestration are not complete web views. |
 | Question the vault, optional Internet research, LLM providers and reviewed edits | Hybrid search in PWO; portable source prompt, answer validation, edit proposals, diff and conflict comparison in web 0.2.0 | Host supplies question interface, sources, provider, credentials, web search, consent, previews and atomic persistence. No claim of exhaustive vault synthesis; reconcile the extracted primitives with the Obsidian copy. |
 | Vault and indexing statistics | Web 0.3.0 exports `VaultStatistics` and `IndexHistory` | Host provides note metadata, indexing batch events, device-local persistence and UI. Previous indexing history cannot be reconstructed. |
 | Translations, settings, keyboard, accessibility and mobile | Element label properties, accessible tables/fallback and view-state methods | Host supplies translations, keyboard/preferences, settings, responsive layout and end-to-end testing. |
