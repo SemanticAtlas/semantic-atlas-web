@@ -6,7 +6,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 
 - Obsidian plugin: package 0.1.0, commit `e0c640e`, core `core-dist-v0.21.0`, engine `engine-dist-v0.8.0`.
 - PWO adapter: release `pwo-dist-v0.6.0`, core 0.20.0, engine 0.8.0 and web 0.1.0. Compared with 0.5.0, 0.6.0 extracts and re-exports the existing four web elements. A host-provided embedder and `centring: 'none'` at PWO commit `e8f406b` are unreleased and not part of 0.6.0.
-- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers; 0.5.0 adds timeline charts and gauges; 0.6.0 exposes 3D display/environment and orientation helpers with core 0.21.0.
+- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers; 0.5.0 adds timeline charts and gauges; 0.6.0 exposes 3D display/environment and orientation helpers. Version 0.6.1 uses core 0.21.1 for the small-vault projection fix.
 - Pin compatible distribution tags and verify the resolved dependency tree: installing a newer adapter does not necessarily update transitive git dependencies in an existing lockfile. Do not assume core 0.21 features exist in web 0.1.0 or PWO 0.6.0.
 
 ## Feature inventory

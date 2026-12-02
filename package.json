@@ -1,6 +1,6 @@
 {
 	"name": "@semanticatlas/web",
-	"version": "0.6.0",
+	"version": "0.6.1",
 	"description": "Reusable framework-independent Semantic Atlas web components.",
 	"type": "module",
 	"license": "MIT",
@@ -29,7 +29,7 @@
 		"semantic-map"
 	],
 	"dependencies": {
-		"@semanticatlas/core": "github:SemanticAtlas/semantic-atlas-core#core-dist-v0.21.0"
+		"@semanticatlas/core": "github:SemanticAtlas/semantic-atlas-core#core-dist-v0.21.1"
 	},
-	"gitHead": "e30bead60503fe20165ec416dc857f561ec36fa2"
+	"gitHead": "98420e35c104a2d193aeba68def4bb0bf011e0b3"
 }
