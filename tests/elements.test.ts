@@ -20,6 +20,25 @@ const opened = (el: HTMLElement): string[] => {
 };
 
 describe('elements', () => {
+	it('keeps 3D display and environment settings across mounting, disposal and remounting', () => {
+		const el = document.createElement('sa-space') as SpaceElement;
+		const display = { projection: 'orthographic', lighting: 'zenith', appearance: 'dark', exposure: 1.4, shadows: false } as const;
+		const environment = { grid: true, stars: true };
+		expect(() => { el.setDisplay({ ...display, exposure: 5 }); }).toThrow();
+		el.setDisplay(display);
+		el.setEnvironment(environment);
+		expect(el.getDisplay()).toEqual(display);
+		expect(el.getEnvironment()).toEqual(environment);
+		el.getEnvironment().grid = false;
+		expect(el.getEnvironment().grid).toBe(true);
+		document.body.append(el);
+		expect(el.getDisplay()).toEqual(display);
+		expect(el.getEnvironment()).toEqual(environment);
+		el.remove(); document.body.append(el);
+		expect(el.getDisplay()).toEqual(display);
+		expect(el.getEnvironment()).toEqual(environment);
+		expect(() => { el.setDisplay({ ...display, exposure: 5 }); }).toThrow();
+	});
 	it('defines the four elements once, with a prefix of the host', () => {
 		for (const name of ['sa-relations', 'sa-map', 'sa-explorer', 'sa-space']) expect(customElements.get(name)).toBeDefined();
 		define();

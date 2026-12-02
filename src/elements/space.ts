@@ -3,7 +3,7 @@
  * list of the notes, by area, replaces it. `sa-open` (detail `{ id }`), `sa-select` and
  * `sa-viewchange` (detail: the `ViewState`) after the user moved or selected.
  */
-import { SPACE_CSS, SpaceView, checkViewState, type CenterOptions, type RestoreOptions, type SpaceData, type SpaceLabels, type ViewState } from '@semanticatlas/core';
+import { DEFAULT_SPACE_DISPLAY, SPACE_CSS, SpaceView, checkViewState, type CenterOptions, type RestoreOptions, type SpaceData, type SpaceDisplay, type SpaceEnvironment, type SpaceLabels, type ViewState } from '@semanticatlas/core';
 import { adoptStyles, emit, host } from './base.js';
 
 export interface SpaceElement extends HTMLElement {
@@ -15,6 +15,10 @@ export interface SpaceElement extends HTMLElement {
 	select(id: string | null): void;
 	fitAll(): void;
 	refreshTheme(): void;
+	setDisplay(display: SpaceDisplay): void;
+	getDisplay(): SpaceDisplay;
+	setEnvironment(environment: SpaceEnvironment): void;
+	getEnvironment(): SpaceEnvironment;
 	/** State of the view now (null before it is first rendered). */
 	getViewState(): ViewState | null;
 	/** Restores a state; given before the first render, it is applied once the view exists. */
@@ -41,6 +45,26 @@ export function defineSpaceElement(registry: CustomElementRegistry, name = 'sa-s
 		private fallback: HTMLElement | null = null;
 		reducedMotion: boolean | undefined = undefined;
 		private pendingState: { state: ViewState; options: RestoreOptions } | null = null;
+		private displayValue: SpaceDisplay = { ...DEFAULT_SPACE_DISPLAY };
+		private environmentValue: SpaceEnvironment = { grid: false, stars: false };
+
+		setDisplay(display: SpaceDisplay): void {
+			if (!['perspective', 'orthographic'].includes(display.projection) || !['interior', 'exterior', 'zenith'].includes(display.lighting) ||
+				!['auto', 'dark', 'light'].includes(display.appearance) || !Number.isFinite(display.exposure) || display.exposure < 0.25 || display.exposure > 2 ||
+				(display.shadows !== undefined && typeof display.shadows !== 'boolean')) throw new RangeError('Invalid 3D display settings');
+			this.view?.setDisplay(display);
+			this.displayValue = { ...display };
+		}
+
+		getDisplay(): SpaceDisplay { return { ...this.displayValue }; }
+
+		setEnvironment(environment: SpaceEnvironment): void {
+			if (typeof environment.grid !== 'boolean' || typeof environment.stars !== 'boolean') throw new RangeError('Invalid 3D environment');
+			this.view?.setEnvironment(environment);
+			this.environmentValue = { ...environment };
+		}
+
+		getEnvironment(): SpaceEnvironment { return { ...this.environmentValue }; }
 
 		getViewState(): ViewState | null {
 			return this.view?.getViewState() ?? null;
@@ -111,6 +135,8 @@ export function defineSpaceElement(registry: CustomElementRegistry, name = 'sa-s
 			adoptStyles(shadow, SPACE_CSS + FALLBACK_CSS);
 			this.view = new SpaceView(host(shadow, 'sa-space-host'), {
 				labels: this.labels,
+				display: this.displayValue,
+				environment: this.environmentValue,
 				onOpen: (id) => {
 					emit(this, 'sa-open', { id });
 				},

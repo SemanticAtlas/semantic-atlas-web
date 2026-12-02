@@ -11,6 +11,12 @@ Set data and labels as properties. Components dispatch `sa-open`, `sa-select` an
 
 Each component supports view-state restoration and centring on a note. `supportsSpace()` checks WebGL 2; `deviceHint()` offers optional mobile and memory hints. The package exports the view types, styles and colour helpers from the core. See the [PWO API](https://github.com/SemanticAtlas/semantic-atlas-pwo/blob/main/docs/API.md) for detailed element properties and events.
 
+### 3D display and orientation (since 0.6.0)
+
+`SpaceElement.setDisplay({ projection, lighting, appearance, exposure, shadows? })` accepts projection `perspective` or `orthographic`, lighting `interior`, `exterior` or `zenith`, appearance `auto`, `dark` or `light`, exposure from 0.25 to 2, and optional boolean shadows. `setEnvironment({ grid, stars })` controls the ground grid and stars. `getDisplay()` and `getEnvironment()` return copies. Setters work before mounting and survive removal and remounting; invalid settings throw `RangeError`. The defaults are core's display defaults and no grid or stars. The host owns the controls and persistence. A WebGL 2 fallback still shows the accessible note list; these settings do not give the fallback 3D rendering.
+
+For an external orientation widget, `spaceOrientation(state)` reads yaw/pitch from a space `ViewState`, and `withSpaceOrientation(state, { yaw, pitch })` returns a new state preserving target, distance and selection. Read `element.getViewState()`, call `element.setViewState(newState, { animate })`, and refresh the widget after changes and on `sa-viewchange`. `setViewState` itself does not emit that event. A state of another kind is rejected. The separate [Orbit Gizmo](https://github.com/SemanticAtlas/orbit-gizmo) provides cube, axes and sphere widgets; it is not bundled here, and the host manages its CSS, lifecycle and accessibility labels.
+
 ## Timeline (since 0.2.0)
 
 `buildTimeline({ notes, groups, period, title?, from?, to? })` builds one filtered snapshot from `{ id, title, group, date }` notes and `{ id, name }` groups. IDs are host-owned paths, group IDs are numbers, dates are UTC epoch milliseconds or `null`, and `period` is `year`, `quarter` or `month`. The optional title filter matches all words without accents or case. Inclusive `YYYY-MM-DD` date bounds exclude undated notes. Duplicate IDs, unknown groups and invalid ranges throw.
