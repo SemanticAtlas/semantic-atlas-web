@@ -2,6 +2,12 @@
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
 
+## [0.4.0] - 2026-12-02
+
+### Added
+
+- Export landscape group/colour metrics, submap and drift selection, and suggested-link property helpers.
+
 ## [0.3.0] - 2026-12-02
 
 ### Added

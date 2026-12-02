@@ -13,4 +13,4 @@ Run `npm ci`, then `npm test`, `npm run lint`, `npm run typecheck`, `npm run bui
 
 MIT. Assisted-by: AI
 
-Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.3.0"`.
+Install the built package with `"@semanticatlas/web": "github:SemanticAtlas/semantic-atlas-web#web-dist-v0.4.0"`.
