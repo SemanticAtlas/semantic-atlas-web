@@ -3,7 +3,7 @@
  * list of the notes, by area, replaces it. `sa-open` (detail `{ id }`), `sa-select` and
  * `sa-viewchange` (detail: the `ViewState`) after the user moved or selected.
  */
-import { SPACE_CSS, SpaceView, checkViewState } from '@semanticatlas/core';
+import { DEFAULT_SPACE_DISPLAY, SPACE_CSS, SpaceView, checkViewState } from '@semanticatlas/core';
 import { adoptStyles, emit, host } from './base.js';
 const FALLBACK_CSS = `
 .sa-space-fallback { overflow: auto; max-height: 100%; }
@@ -21,6 +21,24 @@ export function defineSpaceElement(registry, name = 'sa-space', Base = HTMLEleme
         fallback = null;
         reducedMotion = undefined;
         pendingState = null;
+        displayValue = { ...DEFAULT_SPACE_DISPLAY };
+        environmentValue = { grid: false, stars: false };
+        setDisplay(display) {
+            if (!['perspective', 'orthographic'].includes(display.projection) || !['interior', 'exterior', 'zenith'].includes(display.lighting) ||
+                !['auto', 'dark', 'light'].includes(display.appearance) || !Number.isFinite(display.exposure) || display.exposure < 0.25 || display.exposure > 2 ||
+                (display.shadows !== undefined && typeof display.shadows !== 'boolean'))
+                throw new RangeError('Invalid 3D display settings');
+            this.view?.setDisplay(display);
+            this.displayValue = { ...display };
+        }
+        getDisplay() { return { ...this.displayValue }; }
+        setEnvironment(environment) {
+            if (typeof environment.grid !== 'boolean' || typeof environment.stars !== 'boolean')
+                throw new RangeError('Invalid 3D environment');
+            this.view?.setEnvironment(environment);
+            this.environmentValue = { ...environment };
+        }
+        getEnvironment() { return { ...this.environmentValue }; }
         getViewState() {
             return this.view?.getViewState() ?? null;
         }
@@ -86,6 +104,8 @@ export function defineSpaceElement(registry, name = 'sa-space', Base = HTMLEleme
             adoptStyles(shadow, SPACE_CSS + FALLBACK_CSS);
             this.view = new SpaceView(host(shadow, 'sa-space-host'), {
                 labels: this.labels,
+                display: this.displayValue,
+                environment: this.environmentValue,
                 onOpen: (id) => {
                     emit(this, 'sa-open', { id });
                 },

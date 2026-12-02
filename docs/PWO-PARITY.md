@@ -6,7 +6,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 
 - Obsidian plugin: package 0.1.0, commit `e0c640e`, core `core-dist-v0.21.0`, engine `engine-dist-v0.8.0`.
 - PWO adapter: release `pwo-dist-v0.6.0`, core 0.20.0, engine 0.8.0 and web 0.1.0. Compared with 0.5.0, 0.6.0 extracts and re-exports the existing four web elements. A host-provided embedder and `centring: 'none'` at PWO commit `e8f406b` are unreleased and not part of 0.6.0.
-- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers; 0.5.0 adds timeline charts and gauges.
+- Web: `web-dist-v0.1.0` exports the four elements. `web-dist-v0.2.0` adds timeline and reviewable-research primitives; 0.3.0 adds discovery and statistics; 0.4.0 adds landscape, submap, drift and suggested-property helpers; 0.5.0 adds timeline charts and gauges; 0.6.0 exposes 3D display/environment and orientation helpers with core 0.21.0.
 - Pin compatible distribution tags and verify the resolved dependency tree: installing a newer adapter does not necessarily update transitive git dependencies in an existing lockfile. Do not assume core 0.21 features exist in web 0.1.0 or PWO 0.6.0.
 
 ## Feature inventory
@@ -14,7 +14,7 @@ This compares Obsidian plugin commit `e0c640e` with the reusable packages. It is
 | Obsidian feature | Reusable today | Work / host dependency |
 |---|---|---|
 | Explicit global/local link graph, filters, groups, state | `sa-relations` and `centerOn` in web 0.1.0 | Host supplies parsed notes/links, unresolved targets, local focus/depth, settings and navigation; Obsidian graph controls are not all embedded. |
-| Semantic 2D explorer, 3D space, labels, filters, selection | `sa-explorer`, `sa-space` in web 0.1.0; projection and physics facade in PWO 0.6.0 | Host composes controls, data, layers, settings, lifecycle, navigation, submaps and fallbacks. Newer Obsidian 3D environment, lighting, shadows and navigation widget require a compatible core/web upgrade and integration. |
+| Semantic 2D explorer, 3D space, labels, filters, selection | `sa-explorer`, `sa-space` in web 0.1.0; projection and physics facade in PWO 0.6.0; display, shadows and environment in web 0.6.0 | Host composes controls, data, layers, settings, lifecycle, navigation, submaps and fallbacks. The separate Orbit Gizmo provides an orientation widget; the host must integrate it. |
 | Preserve selected note across views; double-click an open note in a local graph to reach global | Element state and `centerOn`; `sa-open`, `sa-select`, `sa-viewchange` | Host tracks editor/open notes and chooses destination, focus and filtered/missing-note feedback. The Obsidian coordinator is not portable. |
 | Semantic index, hybrid search, related notes, embeddings | PWO facade 0.6.0, local IndexedDB and workers | Host supplies note inputs, folder lifecycle, model files and consent; progress/retry and settings UI are host work. Host-owned embedder is unreleased at `e8f406b`. |
 | Clusters, quality, projections, axes, map | PWO facade analysis, scoreAxes, scoreText, structure and `sa-map`; grouping helpers in web 0.4.0 | Host composes landscape tabs, interest settings and quality details. PWO 0.6.0 does not provide the complete Obsidian landscape view. |

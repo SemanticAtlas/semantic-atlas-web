@@ -12,5 +12,6 @@ export { subsetFor, SUBMAP_KINDS, SUBMAP_MIN, SUBMAP_MAX } from './submap.js';
 export { nextDriftStep } from './drift.js';
 export { appendPropertyLink, propertyLinkPath } from './property-link.js';
 export { renderGauge, renderTimelineChart, VISUALS_CSS } from './visuals.js';
+export { spaceOrientation, withSpaceOrientation } from './orientation.js';
 export { MAP_CSS, EXPLORER_CSS, SPACE_CSS, RELATIONS_CSS, categoricalColours, numericColours, sizes, colourOf, ViewStateError, } from '@semanticatlas/core';
 //# sourceMappingURL=index.js.map

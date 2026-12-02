@@ -2,6 +2,16 @@
 
 All notable changes are documented here following Keep a Changelog and Semantic Versioning.
 
+## [0.6.0] - 2026-12-02
+
+### Added
+
+- Expose 3D display, lighting, shadows and environment controls and helpers for an external orientation widget.
+
+### Changed
+
+- Use core 0.21.0; hosts should align the core dependency used by their PWO facade.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

@@ -3,7 +3,7 @@
  * list of the notes, by area, replaces it. `sa-open` (detail `{ id }`), `sa-select` and
  * `sa-viewchange` (detail: the `ViewState`) after the user moved or selected.
  */
-import { type CenterOptions, type RestoreOptions, type SpaceData, type SpaceLabels, type ViewState } from '@semanticatlas/core';
+import { type CenterOptions, type RestoreOptions, type SpaceData, type SpaceDisplay, type SpaceEnvironment, type SpaceLabels, type ViewState } from '@semanticatlas/core';
 export interface SpaceElement extends HTMLElement {
     data: SpaceData;
     labels: Partial<SpaceLabels> & {
@@ -16,6 +16,10 @@ export interface SpaceElement extends HTMLElement {
     select(id: string | null): void;
     fitAll(): void;
     refreshTheme(): void;
+    setDisplay(display: SpaceDisplay): void;
+    getDisplay(): SpaceDisplay;
+    setEnvironment(environment: SpaceEnvironment): void;
+    getEnvironment(): SpaceEnvironment;
     /** State of the view now (null before it is first rendered). */
     getViewState(): ViewState | null;
     /** Restores a state; given before the first render, it is applied once the view exists. */
